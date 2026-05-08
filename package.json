@@ -1,0 +1,52 @@
+{
+  "name": "booru-dl",
+  "version": "4.0.3",
+  "description": "Booru image scraper and browser",
+  "author": "sp4r0ww",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:py": "pyinstaller --onefile --noconsole backend/server.py --distpath backend/dist",
+    "build:win:portable": "electron-builder --win portable",
+    "build:win:nsis": "electron-builder --win nsis",
+    "build:all": "npm run build:py && electron-builder --win"
+  },
+  "build": {
+    "appId": "online.sp4r0ww.booru-dl",
+    "productName": "booru.dl",
+    "copyright": "© 2026 sp4r0ww",
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "app.js",
+      "style.css"
+    ],
+    "extraResources": [
+      {
+        "from": "backend/dist/server.exe",
+        "to": "server.exe"
+      }
+    ],
+    "win": {
+      "icon": "./assets/icon.ico",
+      "target": [
+        "portable",
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "license": "./LICENSE.md",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "booru.dl",
+      "perMachine": false
+    }
+  },
+  "devDependencies": {
+    "electron": "^41.0.3",
+    "electron-builder": "^26.8.2"
+  }
+}
